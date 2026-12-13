@@ -7,7 +7,9 @@ Obiectiv: un prim lucru care merge cap-coadă, oricât de simplu.
 - [x] Repo creat, structura inițială
 - [x] Cererea pentru cheia API ENTSO-E trimisă
 - [x] Primele scripturi: MLP (`baseline_mlp.py`) și LEAR (`baseline_lear.py`) pe seturile publice
-- [ ] Scripturile rulate local pe Nord Pool, rezultatele notate
+- [x] Scripturile rulate local pe Nord Pool (MLP sklearn: rMAE 0,535 pe 2 ani; LEAR: rMAE 0,544 pe 30 de zile)
+- [x] Modele PyTorch (MLP, LSTM) și ARIMAX: `train_torch.py`, `baseline_arima.py`
+- [ ] MLP, LSTM și ARIMAX rulate pe Nord Pool, rezultatele notate
 - [ ] Cheia API ENTSO-E obținută și pusă în `.env`
 - [ ] `scripts/fetch_ro_prices.py` rulează și salvează prețurile din România
 - [ ] epftoolbox instalat și rulând local (LEAR pe un set public, de ex. Nord Pool)

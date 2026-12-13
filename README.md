@@ -73,6 +73,21 @@ python scripts/baseline_mlp.py --dataset NP
 python scripts/baseline_lear.py --dataset NP --days 30
 ```
 
+Modele PyTorch și ARIMA, pe aceleași seturi:
+
+```bash
+# Perceptron multistrat (PyTorch): 24 de ore odată, oprire timpurie pe validare
+python scripts/train_torch.py --model mlp --dataset NP
+
+# LSTM (PyTorch): citește ultimele 7 zile oră cu oră + prognozele pentru ziua D
+python scripts/train_torch.py --model lstm --dataset NP
+
+# ARIMAX: 24 de modele statistice, câte unul pe oră
+python scripts/baseline_arima.py --dataset NP
+```
+
+Toate acceptă și `--synthetic`. Modelele PyTorch se salvează în `models/`, iar predicțiile pe test în `data/processed/`.
+
 Fiecare script afișează MAE, RMSE, sMAPE și rMAE. rMAE sub 1 înseamnă că modelul bate reperul naiv (prețul de acum o săptămână).
 
 ## Surse

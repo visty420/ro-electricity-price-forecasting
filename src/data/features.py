@@ -39,6 +39,35 @@ def build_daily_dataset(df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray, pd.Da
     return np.array(X), np.array(y), pd.DatetimeIndex(index, name="Date")
 
 
+def build_sequence_dataset(
+    df: pd.DataFrame, window_days: int = 7
+) -> tuple[np.ndarray, np.ndarray, np.ndarray, pd.DatetimeIndex]:
+    """Exemple pentru LSTM: ultimele `window_days` zile, ora cu ora.
+
+    Pentru ziua D:
+    - sequence: (window_days * 24, 3) = pret, exogena 1, exogena 2 din zilele D-window..D-1;
+    - static: exogenele pentru ziua D (48 de valori) + ziua saptamanii (7);
+    - y: cele 24 de preturi din ziua D.
+    """
+    if len(df) % 24 != 0:
+        raise ValueError("Seria trebuie sa aiba un numar intreg de zile a cate 24 de ore.")
+
+    hourly = df[["Price", "Exogenous 1", "Exogenous 2"]].to_numpy()
+    exo1 = _daily(df, "Exogenous 1")
+    exo2 = _daily(df, "Exogenous 2")
+    prices = _daily(df, "Price")
+    dates = df.index[::24]
+
+    sequences, static, y, index = [], [], [], []
+    for d in range(window_days, len(prices)):
+        sequences.append(hourly[(d - window_days) * 24: d * 24])
+        static.append(np.concatenate([exo1[d], exo2[d], np.eye(7)[dates[d].dayofweek]]))
+        y.append(prices[d])
+        index.append(dates[d])
+
+    return np.array(sequences), np.array(static), np.array(y), pd.DatetimeIndex(index, name="Date")
+
+
 def naive_weekly(df: pd.DataFrame, dates: pd.DatetimeIndex) -> np.ndarray:
     """Reperul naiv: pretul de acum o saptamana, la aceeasi ora."""
     prices = df["Price"]

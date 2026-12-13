@@ -6,6 +6,10 @@ entsoe-py>=0.6
 requests>=2.31
 python-dotenv>=1.0
 
+# Modele
+torch>=2.2          # MLP, LSTM
+statsmodels>=0.14   # ARIMA
+
 # Benchmark-ul de referinta (LEAR, DNN, metrici, teste statistice)
 # Descarcat ca arhiva zip, deci nu e nevoie de git instalat
 epftoolbox @ https://github.com/jeslago/epftoolbox/archive/refs/heads/master.zip
