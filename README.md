@@ -88,7 +88,33 @@ python scripts/baseline_arima.py --dataset NP
 
 Toate acceptă și `--synthetic`. Modelele PyTorch se salvează în `models/`, iar predicțiile pe test în `data/processed/`.
 
-Fiecare script afișează MAE, RMSE, sMAPE și rMAE. rMAE sub 1 înseamnă că modelul bate reperul naiv (prețul de acum o săptămână).
+Fiecare script afișează MAE, RMSE, sMAPE și rMAE.
+
+### 5. Optimizarea hiperparametrilor cu Optuna
+
+Optuna alege hiperparametrii doar după MAE-ul pe validare (ultimele 10% din zilele de antrenare). Setul de test nu e folosit la căutare, ci o singură dată, la final.
+
+```bash
+python scripts/tune_optuna.py --model mlp --dataset NP --trials 100
+python scripts/tune_optuna.py --model lstm --dataset NP --trials 50
+
+# Antrenarea finală cu parametrii găsiți, evaluată pe test
+python scripts/train_torch.py --model mlp --dataset NP --params-file configs/best_params_mlp_NP.json
+```
+
+Studiul se salvează în `models/optuna.db`: dacă oprești scriptul (Ctrl+C), îl rulezi din nou și continuă de unde a rămas. Cei mai buni parametri ajung în `configs/best_params_<model>_<set>.json`, care intră în git.
+
+### 6. Antrenare pe GPU (NVIDIA)
+
+`pip install torch` instalează pe Windows varianta doar pentru CPU. Pentru o placă NVIDIA (de ex. RTX 3060):
+
+```bash
+pip uninstall -y torch
+pip install torch --index-url https://download.pytorch.org/whl/cu126
+python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_name(0))"
+```
+
+Dacă linkul nu merge, comanda actuală e pe [pytorch.org/get-started](https://pytorch.org/get-started/locally/). Scripturile folosesc automat GPU-ul când e disponibil și afișează `Dispozitiv: cuda`. rMAE sub 1 înseamnă că modelul bate reperul naiv (prețul de acum o săptămână).
 
 ## Surse
 

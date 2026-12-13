@@ -2,6 +2,7 @@
 
 import copy
 import random
+from typing import Callable
 
 import numpy as np
 import torch
@@ -34,11 +35,15 @@ def train_model(
     batch_size: int = 32,
     patience: int = 30,
     weight_decay: float = 1e-5,
+    verbose: bool = True,
+    on_epoch_end: Callable[[int, float], None] | None = None,
 ) -> tuple[nn.Module, list[dict]]:
     """Antreneaza cu Adam + MAE (L1) si pastreaza epoca cu cea mai mica eroare pe validare.
 
     `train_inputs` e un tuplu, ca sa mearga si pentru modele cu mai multe intrari
     (LSTM primeste secventa + variabilele statice).
+    `on_epoch_end(epoch, val_loss)` e apelat dupa fiecare epoca; Optuna il
+    foloseste ca sa opreasca devreme incercarile slabe (pruning).
     """
     device = get_device()
     model.to(device)
@@ -76,10 +81,13 @@ def train_model(
         else:
             epochs_without_improvement += 1
 
-        if epoch == 1 or epoch % 10 == 0:
+        if on_epoch_end is not None:
+            on_epoch_end(epoch, val_loss)
+        if verbose and (epoch == 1 or epoch % 10 == 0):
             print(f"epoca {epoch:4d}  train={train_loss:.4f}  val={val_loss:.4f}  (cel mai bun val={best_val:.4f})")
         if epochs_without_improvement >= patience:
-            print(f"Oprire timpurie la epoca {epoch}: validarea nu s-a mai imbunatatit de {patience} epoci.")
+            if verbose:
+                print(f"Oprire timpurie la epoca {epoch}: validarea nu s-a mai imbunatatit de {patience} epoci.")
             break
 
     model.load_state_dict(best_state)

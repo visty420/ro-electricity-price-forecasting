@@ -9,6 +9,7 @@ python-dotenv>=1.0
 # Modele
 torch>=2.2          # MLP, LSTM
 statsmodels>=0.14   # ARIMA
+optuna>=3.5         # cautarea hiperparametrilor
 
 # Benchmark-ul de referinta (LEAR, DNN, metrici, teste statistice)
 # Descarcat ca arhiva zip, deci nu e nevoie de git instalat
