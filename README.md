@@ -58,6 +58,23 @@ docker compose run --rm app python scripts/fetch_ro_prices.py --start 2024-01-01
 
 Fișierele descărcate ajung în `data/raw/`.
 
+### 4. Primele experimente (fără cheie ENTSO-E)
+
+Seturile publice din epftoolbox (Nord Pool, PJM, BE, FR, DE) se descarcă automat la prima rulare, în `data/epftoolbox/`.
+
+```bash
+# Rețea neuronală simplă (MLP, 24 de ore odată) pe date fictive: rulează în câteva secunde
+python scripts/baseline_mlp.py --synthetic
+
+# Aceeași rețea pe Nord Pool
+python scripts/baseline_mlp.py --dataset NP
+
+# LEAR din epftoolbox, recalibrat zilnic, pe 30 de zile de test
+python scripts/baseline_lear.py --dataset NP --days 30
+```
+
+Fiecare script afișează MAE, RMSE, sMAPE și rMAE. rMAE sub 1 înseamnă că modelul bate reperul naiv (prețul de acum o săptămână).
+
 ## Surse
 
 - Lago, Marcjasz, De Schutter, Weron (2021). *Forecasting day-ahead electricity prices: A review of state-of-the-art algorithms, best practices and an open-access benchmark.* Applied Energy. [arXiv:2008.08004](https://arxiv.org/abs/2008.08004)

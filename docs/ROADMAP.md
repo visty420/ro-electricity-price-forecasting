@@ -5,6 +5,9 @@
 Obiectiv: un prim lucru care merge cap-coadă, oricât de simplu.
 
 - [x] Repo creat, structura inițială
+- [x] Cererea pentru cheia API ENTSO-E trimisă
+- [x] Primele scripturi: MLP (`baseline_mlp.py`) și LEAR (`baseline_lear.py`) pe seturile publice
+- [ ] Scripturile rulate local pe Nord Pool, rezultatele notate
 - [ ] Cheia API ENTSO-E obținută și pusă în `.env`
 - [ ] `scripts/fetch_ro_prices.py` rulează și salvează prețurile din România
 - [ ] epftoolbox instalat și rulând local (LEAR pe un set public, de ex. Nord Pool)
