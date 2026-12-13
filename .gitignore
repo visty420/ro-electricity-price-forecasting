@@ -14,7 +14,7 @@ data/processed/*
 data/epftoolbox/
 !data/raw/.gitkeep
 !data/processed/.gitkeep
-models/
+/models/
 *.pth
 *.pkl
 *.h5
