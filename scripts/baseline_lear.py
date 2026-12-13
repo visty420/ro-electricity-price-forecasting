@@ -10,11 +10,16 @@ Exemple:
 """
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+
+# Mesajele informative ale TensorFlow (folosit intern de epftoolbox) nu ne ajuta aici
+os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
+os.environ.setdefault("TF_ENABLE_ONEDNN_OPTS", "0")
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -31,7 +36,7 @@ def main() -> None:
     parser.add_argument("--calibration-years", type=int, default=2, help="Fereastra de recalibrare, in ani")
     args = parser.parse_args()
 
-    from epftoolbox.models import LEAR
+    from src.models.lear import CompatibleLEAR
 
     df_train, df_test = load_epf_dataset(args.dataset)
     df_test = df_test.iloc[: args.days * 24]
@@ -39,7 +44,7 @@ def main() -> None:
 
     dates = df_test.index[::24]
     forecast = pd.DataFrame(index=dates, columns=[f"h{h}" for h in range(24)], dtype=float)
-    model = LEAR(calibration_window=calibration_window)
+    model = CompatibleLEAR(calibration_window=calibration_window)
 
     for i, date in enumerate(dates, start=1):
         # Tot ce se stie inainte de ziua D; pretul din D e ascuns
