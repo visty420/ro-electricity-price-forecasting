@@ -11,7 +11,7 @@ class MLP(nn.Module):
     exogene D si D-1, ziua saptamanii).
     """
 
-    def __init__(self, n_inputs: int, hidden: tuple[int, ...] = (256, 128), dropout: float = 0.1, n_outputs: int = 24):
+    def __init__(self, n_inputs: int, hidden: tuple[int, ...] = (314,), dropout: float = 0.161, n_outputs: int = 24):
         super().__init__()
         layers: list[nn.Module] = []
         previous = n_inputs
@@ -37,9 +37,9 @@ class LSTMForecaster(nn.Module):
         self,
         n_step_features: int,
         n_static: int,
-        hidden: int = 64,
-        num_layers: int = 1,
-        dropout: float = 0.1,
+        hidden: int = 222,
+        num_layers: int = 3,
+        dropout: float = 0.181,
         n_outputs: int = 24,
     ):
         super().__init__()

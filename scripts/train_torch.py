@@ -41,7 +41,7 @@ def main() -> None:
     parser.add_argument("--patience", type=int, default=30, help="Epoci fara imbunatatire pana la oprire")
     parser.add_argument("--seed", type=int, default=0)
     # Suprascrieri manuale (optionale)
-    parser.add_argument("--hidden", type=int, nargs="+", help="MLP: neuroni pe fiecare strat. LSTM: o singura valoare")
+    parser.add_argument("--hidden", type=int, nargs="+", help="MLP: neuroni pe fiecare strat (implicit 314). LSTM: o singura valoare (implicit 222)")
     parser.add_argument("--dropout", type=float)
     parser.add_argument("--lr", type=float)
     parser.add_argument("--batch-size", type=int)

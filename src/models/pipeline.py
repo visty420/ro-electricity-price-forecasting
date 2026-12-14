@@ -19,15 +19,25 @@ from src.models.torch_models import MLP, LSTMForecaster
 
 VALIDATION_SHARE = 0.1
 
+# Valorile implicite sunt cele gasite de Optuna pe Nord Pool (validare, 14.12.2026):
+# - MLP:  configs/best_params_mlp_NP.json,  MAE validare 1,00 EUR/MWh (100 de incercari)
+# - LSTM: configs/best_params_lstm_NP.json, MAE validare 1,07 EUR/MWh (50 de incercari)
+# Pentru alt set de date, ruleaza Optuna pe el si foloseste --params-file.
 DEFAULT_PARAMS = {
-    "mlp": {"hidden": [256, 128], "dropout": 0.1, "lr": 1e-3, "batch_size": 32, "weight_decay": 1e-5},
+    "mlp": {
+        "hidden": [314],
+        "dropout": 0.161,
+        "lr": 4.44e-4,
+        "batch_size": 64,
+        "weight_decay": 6.49e-6,
+    },
     "lstm": {
-        "hidden": 64,
-        "num_layers": 1,
-        "dropout": 0.1,
-        "lr": 1e-3,
-        "batch_size": 32,
-        "weight_decay": 1e-5,
+        "hidden": 222,
+        "num_layers": 3,
+        "dropout": 0.181,
+        "lr": 1.03e-3,
+        "batch_size": 16,
+        "weight_decay": 1.30e-6,
         "window_days": 7,
     },
 }

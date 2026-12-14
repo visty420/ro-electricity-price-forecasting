@@ -11,7 +11,8 @@ Obiectiv: un prim lucru care merge cap-coadă, oricât de simplu.
 - [x] Modele PyTorch (MLP, LSTM) și ARIMAX: `train_torch.py`, `baseline_arima.py`
 - [ ] MLP, LSTM și ARIMAX rulate pe Nord Pool, rezultatele notate
 - [x] Optuna pentru MLP și LSTM (`tune_optuna.py`)
-- [ ] Optuna rulat pe Nord Pool, parametrii aplicați în rețele
+- [x] Optuna rulat pe Nord Pool, parametrii aplicați în rețele (MLP: 1 strat × 314, val MAE 1,00; LSTM: 3 straturi × 222, 7 zile, val MAE 1,07)
+- [ ] MLP și LSTM reantrenate cu noii parametri, evaluate pe test
 - [ ] Cheia API ENTSO-E obținută și pusă în `.env`
 - [ ] `scripts/fetch_ro_prices.py` rulează și salvează prețurile din România
 - [ ] epftoolbox instalat și rulând local (LEAR pe un set public, de ex. Nord Pool)
