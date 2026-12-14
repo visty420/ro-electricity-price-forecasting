@@ -105,15 +105,26 @@ def print_table(real: np.ndarray, predictions: dict[str, np.ndarray]) -> None:
 
 
 def print_summary(real: np.ndarray, predictions: dict[str, np.ndarray]) -> None:
-    print("Eroarea pe ziua aleasa:")
+    """Pretul mediu prezis vs. cel real pe zi, plus eroarea fiecarui model.
+
+    Diferenta = prezis - real: pozitiva = modelul a supraestimat, negativa = a subestimat.
+    """
+    real_mean = real.mean()
     rows = []
     for name, values in predictions.items():
         errors = np.abs(values - real)
-        worst = int(errors.argmax())
-        rows.append((errors.mean(), name, errors.max(), worst))
-    for mean_error, name, max_error, worst in sorted(rows):
-        print(f"  {name:<8} MAE {mean_error:6.2f} EUR/MWh   eroare maxima {max_error:6.2f} la ora {worst:02d}:00")
+        rows.append((errors.mean(), name, values.mean(), errors.max(), int(errors.argmax())))
+
+    print("Eroarea pe ziua aleasa (preturi medii pe zi, EUR/MWh):")
+    header = f"  {'Model':<8} | {'Prezis':>7} | {'Real':>7} | {'Diferenta':>9} | {'MAE':>6} | Eroare maxima"
+    print(header)
+    print("  " + "-" * (len(header) - 2))
+    for mean_error, name, predicted_mean, max_error, worst in sorted(rows):
+        difference = predicted_mean - real_mean
+        print(f"  {name:<8} | {predicted_mean:7.2f} | {real_mean:7.2f} | {difference:+9.2f} | "
+              f"{mean_error:6.2f} | {max_error:6.2f} la ora {worst:02d}:00")
     best = sorted(r for r in rows if r[1] != "Naiv")[0]
+    print("\n  Diferenta = prezis - real: + inseamna ca modelul a supraestimat pretul, - ca l-a subestimat.")
     print(f"\nCel mai bun model pentru aceasta zi: {best[1]} (MAE {best[0]:.2f} EUR/MWh)")
 
 
