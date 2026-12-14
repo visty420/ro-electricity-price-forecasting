@@ -9,10 +9,10 @@ Obiectiv: un prim lucru care merge cap-coadă, oricât de simplu.
 - [x] Primele scripturi: MLP (`baseline_mlp.py`) și LEAR (`baseline_lear.py`) pe seturile publice
 - [x] Scripturile rulate local pe Nord Pool (MLP sklearn: rMAE 0,535 pe 2 ani; LEAR: rMAE 0,544 pe 30 de zile)
 - [x] Modele PyTorch (MLP, LSTM) și ARIMAX: `train_torch.py`, `baseline_arima.py`
-- [ ] MLP, LSTM și ARIMAX rulate pe Nord Pool, rezultatele notate
+- [x] MLP, LSTM și ARIMAX rulate pe Nord Pool, rezultatele notate
 - [x] Optuna pentru MLP și LSTM (`tune_optuna.py`)
 - [x] Optuna rulat pe Nord Pool, parametrii aplicați în rețele (MLP: 1 strat × 314, val MAE 1,00; LSTM: 3 straturi × 222, 7 zile, val MAE 1,07)
-- [ ] MLP și LSTM reantrenate cu noii parametri, evaluate pe test
+- [x] MLP, LSTM și ARIMAX evaluate pe testul Nord Pool (vezi `docs/RESULTS.md`)
 - [ ] Cheia API ENTSO-E obținută și pusă în `.env`
 - [ ] `scripts/fetch_ro_prices.py` rulează și salvează prețurile din România
 - [ ] epftoolbox instalat și rulând local (LEAR pe un set public, de ex. Nord Pool)
