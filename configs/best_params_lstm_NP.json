@@ -1,0 +1,17 @@
+{
+  "model": "lstm",
+  "source": "NP",
+  "best_val_mae": 1.066967684241547,
+  "trial": 47,
+  "n_complete": 28,
+  "n_pruned": 22,
+  "params": {
+    "hidden": 222,
+    "num_layers": 3,
+    "window_days": 7,
+    "dropout": 0.1811735646738108,
+    "lr": 0.0010315306344458157,
+    "batch_size": 16,
+    "weight_decay": 1.304950126734819e-06
+  }
+}

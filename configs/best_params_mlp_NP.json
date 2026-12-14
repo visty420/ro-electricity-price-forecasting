@@ -1,0 +1,17 @@
+{
+  "model": "mlp",
+  "source": "NP",
+  "best_val_mae": 0.999551387852636,
+  "trial": 69,
+  "n_complete": 68,
+  "n_pruned": 32,
+  "params": {
+    "hidden": [
+      314
+    ],
+    "dropout": 0.16125404181006037,
+    "lr": 0.000444278770766203,
+    "batch_size": 64,
+    "weight_decay": 6.493012511166021e-06
+  }
+}

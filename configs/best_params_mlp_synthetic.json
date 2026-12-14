@@ -1,0 +1,17 @@
+{
+  "model": "mlp",
+  "source": "synthetic",
+  "best_val_mae": 3.735714815010962,
+  "trial": 3,
+  "n_complete": 5,
+  "n_pruned": 0,
+  "params": {
+    "hidden": [
+      202
+    ],
+    "dropout": 0.3060478613612107,
+    "lr": 0.0017134364197119662,
+    "batch_size": 16,
+    "weight_decay": 6.173405204074314e-05
+  }
+}
