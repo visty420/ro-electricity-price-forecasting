@@ -104,7 +104,18 @@ python scripts/train_torch.py --model mlp --dataset NP --params-file configs/bes
 
 Studiul se salvează în `models/optuna.db`: dacă oprești scriptul (Ctrl+C), îl rulezi din nou și continuă de unde a rămas. Cei mai buni parametri ajung în `configs/best_params_<model>_<set>.json`, care intră în git.
 
-### 6. Antrenare pe GPU (NVIDIA)
+### 6. Demo la consolă
+
+Alegi o zi din perioada de test. Toate modelele antrenate primesc aceleași date de intrare, iar scriptul afișează prețul prezis de fiecare, oră cu oră, lângă prețul real, plus eroarea pe ziua aleasă.
+
+```bash
+python scripts/demo.py                    # o zi aleatoare din test
+python scripts/demo.py --date 2017-06-15  # o zi anume
+```
+
+MLP și LSTM se încarcă din `models/`; ARIMAX și LEAR apar din predicțiile salvate în `data/processed/`, dacă au fost rulate pe ziua respectivă.
+
+### 7. Antrenare pe GPU (NVIDIA)
 
 `pip install torch` instalează pe Windows varianta doar pentru CPU. Pentru o placă NVIDIA (de ex. RTX 3060):
 
